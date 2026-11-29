@@ -139,5 +139,3 @@ dap.listeners.before.event_exited['dapui_config'] = dapui.close
     --   },
     -- }
     require('dap-python').setup 'python3'
-  end,
-}
