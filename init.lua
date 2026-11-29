@@ -273,29 +273,29 @@ require('lazy').setup({
   -- options to `gitsigns.nvim`.
   --
   -- See `:help gitsigns` to understand what the configuration keys do
-  { -- Adds git related signs to the gutter, as well as utilities for managing changes
-    'sphamba/smear-cursor.nvim',
-    opts = {
-      smear_between_buffers = true,
-
-      smear_between_neighbor_lines = true,
-
-      scroll_buffer_space = true,
-
-      legacy_computing_symbols_support = false,
-
-      smear_insert_mode = true,
-
-      stiffness = 0.85,
-      trailing_stiffness = 0.45,
-      stiffness_insert_mode = 0.7,
-      trailing_stiffness_insert_mode = 0.7,
-      damping = 0.95,
-      damping_insert_mode = 0.9,
-      distance_stop_animating = 0.3,
-      time_interval = 7,
-    },
-  },
+  -- { -- Adds git related signs to the gutter, as well as utilities for managing changes
+  --   'sphamba/smear-cursor.nvim',
+  --   opts = {
+  --     smear_between_buffers = true,
+  --
+  --     smear_between_neighbor_lines = true,
+  --
+  --     scroll_buffer_space = true,
+  --
+  --     legacy_computing_symbols_support = false,
+  --
+  --     smear_insert_mode = true,
+  --
+  --     stiffness = 0.85,
+  --     trailing_stiffness = 0.45,
+  --     stiffness_insert_mode = 0.7,
+  --     trailing_stiffness_insert_mode = 0.7,
+  --     damping = 0.95,
+  --     damping_insert_mode = 0.9,
+  --     distance_stop_animating = 0.3,
+  --     time_interval = 7,
+  --   },
+  -- },
   {
     'lewis6991/gitsigns.nvim',
     ---@module 'gitsigns'
@@ -625,7 +625,7 @@ require('lazy').setup({
       local servers = {
         -- clangd = {},
         -- gopls = {},
-        -- pyright = {},
+        pyright = {},
         -- rust_analyzer = {},
         --
         -- Some languages (like typescript) have entire language plugins that can be useful:
@@ -635,6 +635,8 @@ require('lazy').setup({
         -- ts_ls = {},
 
         stylua = {}, -- Used to format Lua code
+        hls = {},
+        clangd = {},
 
         -- Special Lua Config, as recommended by neovim help docs
         lua_ls = {
@@ -830,17 +832,17 @@ require('lazy').setup({
     priority = 1000, -- Make sure to load this before all the other start plugins.
     config = function()
       ---@diagnostic disable-next-line: missing-fields
-      require('tokyonight').setup({
+      require('tokyonight').setup {
         styles = {
           comments = { italic = false }, -- Disable italics in comments
         },
         on_highlights = function(highlights, colors)
           highlights.DapStoppedLine = {
-            bg = "#4C4C19",
+            bg = '#4C4C19',
             fg = colors.fg,
           }
         end,
-      })
+      }
 
       -- Load the colorscheme here.
       -- Like many other themes, this one has different styles, and you could load
@@ -921,7 +923,7 @@ require('lazy').setup({
         -- vim.wo.foldmethod = 'expr'
 
         -- enables treesitter based indentation
-        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        -- vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
       end
 
       local available_parsers = require('nvim-treesitter').get_available()
