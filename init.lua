@@ -105,6 +105,7 @@ do
   --  See `:help vim.o`
   -- NOTE: You can change these options as you wish!
   --  For more options, you can see `:help option-list`
+  vim.g.clipboard = "osc52"
 
 -- Make line numbers default
 vim.o.number = true
@@ -249,7 +250,8 @@ do
   vim.api.nvim_create_autocmd('TextYankPost', {
     desc = 'Highlight when yanking (copying) text',
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-    callback = function() vim.hl.on_yank() end,
+    -- callback = function() vim.hl.on_yank() end,
+    callback = function() vim.hl.hl_op() end,
   })
 end
 
@@ -769,8 +771,9 @@ do
     -- rust_analyzer = {},
 
         stylua = {}, -- Used to format Lua code
-        hls = {},
+        -- hls = {},
         clangd = {},
+    bashls = {},
 
     -- Special Lua Config, as recommended by neovim help docs
     lua_ls = {
